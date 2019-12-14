@@ -22,7 +22,7 @@ func NewDeposit(artistID uint64, depositor sdk.AccAddress, amount sdk.Coins) Dep
 }
 
 func (d Deposit) String() string {
-	return fmt.Sprintf("deposit by %s on ArtistID %d is for the amount %s",
+	return fmt.Sprintf("deposit by %s on AlbumID %d is for the amount %s",
 		d.Depositor, d.ArtistID, d.Amount)
 }
 
@@ -33,7 +33,7 @@ func (d Deposits) String() string {
 	if len(d) == 0 {
 		return "[]"
 	}
-	out := fmt.Sprintf("Deposits for ArtistID %d:", d[0].ArtistID)
+	out := fmt.Sprintf("Deposits for AlbumID %d:", d[0].ArtistID)
 	for _, dep := range d {
 		out += fmt.Sprintf("\n  %s: %s", dep.Depositor, dep.Amount)
 	}
